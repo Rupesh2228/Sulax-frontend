@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { api, imgUrl, money } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
@@ -44,6 +44,7 @@ export default function ProductDetails() {
   const { user } = useAuth();
   const { addItem } = useCart();
   const navigate = useNavigate();
+  const { setWhatsAppProductName } = useOutletContext();
 
   const [data, setData] = useState(null);
   const [notFound, setNotFound] = useState(false);
@@ -73,6 +74,7 @@ export default function ProductDetails() {
 
   useEffect(() => {
     let active = true;
+    setWhatsAppProductName('');
     setData(null); setNotFound(false); setLoadError(''); setLoading(true); setSize(''); setActiveImageIndex(0); setQty(1); setMsg({ text: '' });
     window.scrollTo(0, 0);
     api.get(`/products/${id}`)
@@ -80,6 +82,7 @@ export default function ProductDetails() {
         if (!active) return;
         setData(result);
         const item = result.product;
+        setWhatsAppProductName(item.name);
         if (!item.sizes?.length && !String(item.sizeOptions || '').trim() && hasSharedStock(item.category)) {
           setSize('Standard');
         }
@@ -90,8 +93,11 @@ export default function ProductDetails() {
         else setLoadError(error.message || 'Could not load this product.');
       })
       .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, [id, attempt]);
+    return () => {
+      active = false;
+      setWhatsAppProductName('');
+    };
+  }, [id, attempt, setWhatsAppProductName]);
 
   useEffect(() => { loadReviews(); }, [id, user]); // eslint-disable-line
 

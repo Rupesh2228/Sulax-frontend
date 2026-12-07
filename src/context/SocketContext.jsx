@@ -15,7 +15,6 @@ export function SocketProvider({ children }) {
   const [unreadCount, setUnreadCount] = useState(0);
   const [notificationUnreadCount, setNotificationUnreadCount] = useState(0);
   const [notificationToasts, setNotificationToasts] = useState([]);
-  const [supportOnline, setSupportOnline] = useState(false);
   const socketRef = useRef(null);
   const seenNotificationIdsRef = useRef(new Set());
   const notificationChangeVersionRef = useRef(0);
@@ -102,12 +101,6 @@ export function SocketProvider({ children }) {
     newSocket.on('connect', () => {
       setIsConnected(true);
       if (user.role === 'admin') refreshNotificationUnreadCount();
-      // Check admin status
-      newSocket.emit('check_admin_status', {}, (res) => {
-        if (res && typeof res.online === 'boolean') {
-          setSupportOnline(res.online);
-        }
-      });
     });
 
     newSocket.on('disconnect', () => {
@@ -124,12 +117,6 @@ export function SocketProvider({ children }) {
         navigate('/sulax-itnb-admain', { replace: true });
       } else if (refreshedUser === null) {
         navigate('/', { replace: true });
-      }
-    });
-
-    newSocket.on('user_presence', (data) => {
-      if (data.role === 'admin') {
-        setSupportOnline(data.status === 'online');
       }
     });
 
@@ -248,7 +235,6 @@ export function SocketProvider({ children }) {
         refreshNotificationUnreadCount,
         notificationToasts,
         dismissNotificationToast,
-        supportOnline,
       }}
     >
       {children}

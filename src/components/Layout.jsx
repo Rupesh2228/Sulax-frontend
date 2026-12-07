@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import CustomerChatWidget from './CustomerChatWidget.jsx';
+import WhatsAppChat from './WhatsAppChat.jsx';
 
 const logoImage = `${import.meta.env.BASE_URL}logo.png`;
 
@@ -12,6 +12,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [search, setSearch] = useState(params.get('search') || '');
+  const [whatsAppProductName, setWhatsAppProductName] = useState('');
 
   useEffect(() => {
     setSearch(params.get('search') || '');
@@ -94,7 +95,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <Outlet />
+      <Outlet context={{ setWhatsAppProductName }} />
 
       <footer className="site-footer">
         <div className="site-footer__content">
@@ -125,7 +126,7 @@ export default function Layout() {
         </div>
       </footer>
 
-      <CustomerChatWidget />
+      <WhatsAppChat productName={whatsAppProductName} />
     </>
   );
 }

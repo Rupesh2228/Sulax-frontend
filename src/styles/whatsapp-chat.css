@@ -1,0 +1,59 @@
+.whatsapp-chat {
+  position: fixed;
+  z-index: 1000;
+  right: 20px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #25d366;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.whatsapp-chat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .24);
+}
+
+.whatsapp-chat:focus-visible {
+  outline: 3px solid #128c4a;
+  outline-offset: 3px;
+}
+
+.whatsapp-chat__label {
+  white-space: nowrap;
+}
+
+.whatsapp-chat .sulax-whatsapp-icon {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+  .whatsapp-chat {
+    right: 16px;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    width: 56px;
+    min-height: 56px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .whatsapp-chat__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-chat {
+    transition: none;
+  }
+}
